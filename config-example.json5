@@ -28,6 +28,11 @@
     // Send all console output to that channel
     enable_console_channel: false,
     factorio_console_chat_id: "",
+    // How many console lines to buffer while waiting for discord (default 10).
+    // When the buffer is full, factorio output is not read until discord catches up,
+    // which stalls the server, e.g. heavily modded startups that print thousands of lines.
+    // Read once, when the first console line arrives; changing it needs a restart.
+    console_channel_buffer: 10,
 
     // IDs of the discord users that are allowed to execute any command
     admin_ids: [

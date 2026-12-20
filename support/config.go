@@ -13,6 +13,10 @@ var ConfigPath = "./config.json"
 
 var GuildID string
 
+// DefaultConsoleChannelBuffer is the console channel buffer size used when
+// console_channel_buffer is not set or is less than 1.
+const DefaultConsoleChannelBuffer = 10
+
 // Config is a config interface.
 var Config configT
 
@@ -32,6 +36,9 @@ type configT struct {
 
 	EnableConsoleChannel  bool   `json:"enable_console_channel"`
 	FactorioConsoleChatID string `json:"factorio_console_chat_id"`
+	// Number of lines buffered for the console channel. When the buffer is full,
+	// reading factorio output blocks until discord accepts more messages.
+	ConsoleChannelBuffer int `json:"console_channel_buffer"`
 
 	AdminIDs     []string          `json:"admin_ids"`
 	CommandRoles map[string]string `json:"command_roles"`
@@ -99,6 +106,7 @@ func (conf *configT) defaults() {
 	conf.Autolaunch = true
 	conf.GameName = "Factorio"
 	conf.Prefix = "$"
+	conf.ConsoleChannelBuffer = DefaultConsoleChannelBuffer
 	// conf.HaveServerEssentials = false
 	// conf.IngameDiscordUserColors = false
 	conf.Messages.BotStartLaunch = "**:white_check_mark: Bot started! Launching server...**"
