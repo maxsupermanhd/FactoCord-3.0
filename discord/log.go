@@ -33,7 +33,11 @@ func ProcessFactorioLogLine(line string) {
 
 	if support.Config.EnableConsoleChannel && support.Config.FactorioConsoleChatID != "" {
 		if consoleChannel == nil {
-			consoleChannel = make(chan string, 10)
+			size := support.Config.ConsoleChannelBuffer
+			if size < 1 {
+				size = support.DefaultConsoleChannelBuffer
+			}
+			consoleChannel = make(chan string, size)
 			go forwardToConsoleChannel(Session, consoleChannel)
 		}
 		consoleChannel <- line
